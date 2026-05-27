@@ -1,0 +1,355 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.shell{font-family:'Inter',var(--font-sans);background:#0c0c0e;border-radius:20px;overflow:hidden;color:#e8e8ea}
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.06)}
+.top-logo{display:flex;align-items:center;gap:9px}
+.logo-dot{width:28px;height:28px;border-radius:8px;background:#00c896;display:flex;align-items:center;justify-content:center}
+.logo-dot i{font-size:14px;color:#0c0c0e}
+.logo-text{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#fff}
+.logo-sub{font-size:11px;color:rgba(255,255,255,.3)}
+.top-badge{display:flex;align-items:center;gap:5px;background:rgba(0,200,150,.12);border:1px solid rgba(0,200,150,.25);color:#00c896;font-size:11px;font-weight:500;padding:4px 10px;border-radius:99px}
+.dot{width:6px;height:6px;border-radius:50%;background:#00c896;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.body{padding:18px;display:flex;flex-direction:column;gap:14px}
+.panel{background:#141416;border:1px solid rgba(255,255,255,.07);border-radius:14px;overflow:hidden}
+.panel-head{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:8px}
+.ph-icon{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.45);flex-shrink:0}
+.ph-icon.g{background:rgba(0,200,150,.15);color:#00c896}
+.ph-label{font-size:12px;font-weight:500;color:#fff;flex:1}
+.ph-badge{font-size:10px;color:rgba(255,255,255,.3);background:rgba(255,255,255,.06);padding:2px 7px;border-radius:99px}
+.panel-body{padding:14px}
+.key-field{display:flex;gap:7px;align-items:center;background:#0c0c0e;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:4px 4px 4px 12px;transition:border-color .2s}
+.key-field:focus-within{border-color:rgba(0,200,150,.4)}
+.key-field input{flex:1;background:transparent;border:none;outline:none;font-size:13px;font-family:'Inter',monospace;color:#e8e8ea}
+.key-field input::placeholder{color:rgba(255,255,255,.25)}
+.key-field button{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.45);border-radius:7px;width:30px;height:30px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .15s}
+.key-field button:hover{background:rgba(255,255,255,.12);color:#fff}
+.key-note{margin-top:8px;font-size:11px;color:rgba(255,255,255,.3);line-height:1.5}
+.key-note a{color:#00c896;text-decoration:none}
+.model-select{width:100%;background:#0c0c0e;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 12px;font-size:12px;color:#e8e8ea;font-family:'Inter',sans-serif;outline:none;cursor:pointer;margin-top:10px}
+.model-select option{background:#141416}
+.model-hint{margin-top:6px;font-size:11px;color:rgba(255,255,255,.25)}
+.model-hint b{color:rgba(0,200,150,.8);font-weight:500}
+.upload-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.drop-zone{border:1.5px dashed rgba(255,255,255,.1);border-radius:12px;padding:18px 12px;text-align:center;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:120px;transition:all .2s;background:rgba(255,255,255,.02)}
+.drop-zone:hover{border-color:rgba(0,200,150,.4);background:rgba(0,200,150,.04)}
+.drop-zone.loaded{border-color:rgba(0,200,150,.5);border-style:solid;background:rgba(0,200,150,.05)}
+.drop-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.dz-ring{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:17px;color:rgba(255,255,255,.3);transition:all .2s}
+.drop-zone:hover .dz-ring,.drop-zone.loaded .dz-ring{border-color:#00c896;background:rgba(0,200,150,.15);color:#00c896}
+.dz-title{font-size:12px;font-weight:500;color:rgba(255,255,255,.65)}
+.dz-sub{font-size:10px;color:rgba(255,255,255,.28)}
+.dz-count{position:absolute;top:8px;right:8px;background:#00c896;color:#0c0c0e;font-size:10px;font-weight:600;padding:2px 7px;border-radius:99px}
+.dz-thumbs{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;justify-content:center}
+.dz-thumb{width:28px;height:28px;border-radius:5px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.dz-thumb img{width:100%;height:100%;object-fit:cover}
+.dz-more{font-size:10px;color:#00c896;align-self:center;font-weight:500}
+.prompt-area{width:100%;background:#0c0c0e;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 12px;font-size:12px;color:#e8e8ea;font-family:'Inter',sans-serif;resize:vertical;min-height:62px;outline:none;transition:border-color .2s;line-height:1.6}
+.prompt-area:focus{border-color:rgba(0,200,150,.4)}
+.slider-wrap{display:flex;align-items:center;gap:10px;margin-top:10px}
+.slider-wrap label{font-size:11px;color:rgba(255,255,255,.38);white-space:nowrap;min-width:100px}
+.slider-wrap input[type=range]{flex:1;-webkit-appearance:none;height:3px;border-radius:99px;background:rgba(255,255,255,.1);outline:none;cursor:pointer}
+.slider-wrap input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#00c896;cursor:pointer}
+.sv{font-size:11px;color:#00c896;font-weight:500;min-width:55px;text-align:right}
+.run-btn{width:100%;padding:13px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;letter-spacing:.04em;border:none;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;background:linear-gradient(135deg,#00c896,#00a8ff);color:#0c0c0e}
+.run-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.run-btn:disabled{background:rgba(255,255,255,.07);color:rgba(255,255,255,.22);cursor:not-allowed;filter:none;transform:none}
+.prog-panel{background:#141416;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:15px}
+.prog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.pt-label{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:#fff}
+.pt-count{font-size:11px;color:rgba(255,255,255,.38)}
+.prog-track{width:100%;height:4px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#00c896,#00a8ff);border-radius:99px;transition:width .4s cubic-bezier(.4,0,.2,1);width:0%}
+.prog-subs{display:flex;justify-content:space-between;margin-top:5px}
+.prog-subs span{font-size:10px;color:rgba(255,255,255,.28)}
+.notice{display:flex;align-items:flex-start;gap:9px;background:rgba(255,180,0,.07);border:1px solid rgba(255,180,0,.2);border-radius:10px;padding:11px 13px;font-size:12px;color:rgba(255,200,80,.85);line-height:1.5}
+.notice i{font-size:16px;flex-shrink:0;margin-top:1px}
+.results-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.rh-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:#fff}
+.dl-all-btn{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:500;padding:5px 12px;border-radius:99px;cursor:pointer;border:1px solid rgba(0,200,150,.3);background:rgba(0,200,150,.1);color:#00c896;transition:all .15s}
+.dl-all-btn:hover{background:rgba(0,200,150,.22)}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.res-card{background:#141416;border:1px solid rgba(255,255,255,.07);border-radius:12px;overflow:hidden;transition:all .2s}
+.res-card:hover{border-color:rgba(255,255,255,.14);transform:translateY(-2px)}
+.ri{width:100%;aspect-ratio:1;background:#0c0c0e;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ri img{width:100%;height:100%;object-fit:cover}
+.spin{width:20px;height:20px;border:2px solid rgba(255,255,255,.1);border-top-color:#00c896;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.q-lbl{font-size:10px;color:rgba(255,255,255,.22)}
+.err-ic{font-size:20px;color:#e24b4a}
+.res-foot{padding:7px 9px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.06)}
+.res-nm{font-size:10px;color:rgba(255,255,255,.32);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:75px}
+.dl-btn{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:4px 10px;border-radius:99px;cursor:pointer;border:1px solid rgba(0,200,150,.35);background:rgba(0,200,150,.1);color:#00c896;transition:all .15s;text-decoration:none}
+.dl-btn:hover{background:rgba(0,200,150,.22)}
+.dl-btn.disabled{opacity:.25;pointer-events:none}
+.err-note{font-size:10px;color:#e24b4a;padding:5px 9px 6px;line-height:1.4;word-break:break-word}
+.empty-box{text-align:center;padding:2.5rem 1rem;border:1px dashed rgba(255,255,255,.07);border-radius:14px}
+.empty-box i{font-size:30px;color:rgba(255,255,255,.1);display:block;margin-bottom:.5rem}
+.empty-box p{font-size:12px;color:rgba(255,255,255,.22)}
+</style>
+
+<div class="shell">
+  <h2 style="position:absolute;width:1px;height:1px;overflow:hidden">PackStudio</h2>
+  <div class="top-bar">
+    <div class="top-logo">
+      <div class="logo-dot"><i class="ti ti-cube" aria-hidden="true"></i></div>
+      <div><div class="logo-text">PackStudio</div><div class="logo-sub">Background Automation</div></div>
+    </div>
+    <div class="top-badge"><span class="dot"></span> Gemini AI</div>
+  </div>
+
+  <div class="body">
+
+    <div class="notice">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      <span>You're running this inside Claude's sandbox — downloads are restricted here. <b>Host this as an HTML file</b> (e.g. Netlify, GitHub Pages) for full one-click downloads. For now, each result has a <b>Download link</b> — if it doesn't trigger automatically, right-click it → Save Link As.</span>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="ph-icon g"><i class="ti ti-key" aria-hidden="true"></i></div>
+        <span class="ph-label">API key</span><span class="ph-badge">Required</span>
+      </div>
+      <div class="panel-body">
+        <div class="key-field">
+          <input type="password" id="api-key" placeholder="Paste your Gemini API key…">
+          <button id="toggle-key" onclick="toggleKey()" aria-label="Toggle visibility"><i class="ti ti-eye" aria-hidden="true"></i></button>
+        </div>
+        <select class="model-select" id="model-select">
+          <option value="gemini-2.0-flash-preview-image-generation">gemini-2.0-flash-preview-image-generation</option>
+          <option value="gemini-2.0-flash-exp">gemini-2.0-flash-exp</option>
+          <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+        </select>
+        <p class="model-hint">If you see "model not found", switch to <b>gemini-2.0-flash-exp</b>.</p>
+        <p class="key-note" style="margin-top:6px">Session-only — never stored. &nbsp;<a href="https://aistudio.google.com/apikey" target="_blank">Get a free key at aistudio.google.com ↗</a></p>
+      </div>
+    </div>
+
+    <div class="upload-row">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="ph-icon g"><i class="ti ti-packages" aria-hidden="true"></i></div>
+          <span class="ph-label">Package photos</span><span class="ph-badge">Up to 50</span>
+        </div>
+        <div class="panel-body">
+          <div class="drop-zone" id="pkg-zone">
+            <input type="file" id="pkg-input" accept="image/*" multiple>
+            <div class="dz-ring"><i class="ti ti-upload" aria-hidden="true"></i></div>
+            <span class="dz-title">Drop images here</span>
+            <span class="dz-sub">or click to browse</span>
+            <div class="dz-thumbs" id="pkg-thumbs"></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div class="ph-icon g"><i class="ti ti-photo" aria-hidden="true"></i></div>
+          <span class="ph-label">Background image</span><span class="ph-badge">1 image</span>
+        </div>
+        <div class="panel-body">
+          <div class="drop-zone" id="bg-zone">
+            <input type="file" id="bg-input" accept="image/*">
+            <div class="dz-ring"><i class="ti ti-upload" aria-hidden="true"></i></div>
+            <span class="dz-title">Drop image here</span>
+            <span class="dz-sub">or click to browse</span>
+            <div class="dz-thumbs" id="bg-thumbs"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="ph-icon"><i class="ti ti-settings" aria-hidden="true"></i></div>
+        <span class="ph-label">Settings</span>
+      </div>
+      <div class="panel-body">
+        <textarea class="prompt-area" id="prompt-text">Place this package product naturally onto the provided background image. Keep the package exactly as it appears. Add a realistic ground shadow and match the background lighting. Do not alter the package design or shape.</textarea>
+        <div class="slider-wrap">
+          <label for="concurrency">Parallel requests</label>
+          <input type="range" id="concurrency" min="1" max="5" value="3" step="1">
+          <span class="sv" id="conc-val">3 at once</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="run-btn" id="run-btn" disabled>
+      <i class="ti ti-wand" aria-hidden="true"></i> Generate with Gemini
+    </button>
+
+    <div class="prog-panel" id="prog-panel" style="display:none">
+      <div class="prog-top">
+        <span class="pt-label" id="prog-label">Processing…</span>
+        <span class="pt-count" id="prog-count">0 / 0</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+      <div class="prog-subs"><span id="prog-sub"></span><span id="prog-pct">0%</span></div>
+    </div>
+
+    <div id="results-section">
+      <div class="results-head" id="results-head" style="display:none">
+        <span class="rh-title">Results</span>
+        <button class="dl-all-btn" id="dl-all" style="display:none">
+          <i class="ti ti-download" aria-hidden="true"></i> Download all
+        </button>
+      </div>
+      <div class="empty-box" id="empty-box">
+        <i class="ti ti-photo-off" aria-hidden="true"></i>
+        <p>AI-composited images will appear here</p>
+      </div>
+      <div class="results-grid" id="results-grid"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const apiKeyEl=document.getElementById('api-key');
+const modelSel=document.getElementById('model-select');
+const pkgInput=document.getElementById('pkg-input');
+const bgInput=document.getElementById('bg-input');
+const pkgZone=document.getElementById('pkg-zone');
+const bgZone=document.getElementById('bg-zone');
+const pkgThumbs=document.getElementById('pkg-thumbs');
+const bgThumbs=document.getElementById('bg-thumbs');
+const runBtn=document.getElementById('run-btn');
+const promptEl=document.getElementById('prompt-text');
+const concSlider=document.getElementById('concurrency');
+const concVal=document.getElementById('conc-val');
+const progPanel=document.getElementById('prog-panel');
+const progFill=document.getElementById('prog-fill');
+const progCount=document.getElementById('prog-count');
+const progLabel=document.getElementById('prog-label');
+const progSub=document.getElementById('prog-sub');
+const progPct=document.getElementById('prog-pct');
+const resultsGrid=document.getElementById('results-grid');
+const emptyBox=document.getElementById('empty-box');
+const dlAllBtn=document.getElementById('dl-all');
+const resultsHead=document.getElementById('results-head');
+
+let pkgFiles=[],bgFile=null,keyVis=false,bgB64=null,bgMime=null,store=[];
+
+concSlider.addEventListener('input',()=>{concVal.textContent=concSlider.value+' at once';});
+function toggleKey(){keyVis=!keyVis;apiKeyEl.type=keyVis?'text':'password';document.getElementById('toggle-key').innerHTML=keyVis?'<i class="ti ti-eye-off"></i>':'<i class="ti ti-eye"></i>';}
+function checkReady(){runBtn.disabled=!(apiKeyEl.value.trim()&&pkgFiles.length>0&&bgFile);}
+apiKeyEl.addEventListener('input',checkReady);
+
+function renderThumbs(container,files,limit=8){
+  container.innerHTML='';
+  files.slice(0,limit).forEach(f=>{const d=document.createElement('div');d.className='dz-thumb';const img=document.createElement('img');img.src=URL.createObjectURL(f);d.appendChild(img);container.appendChild(d);});
+  if(files.length>limit){const m=document.createElement('span');m.className='dz-more';m.textContent='+' +(files.length-limit);container.appendChild(m);}
+}
+pkgInput.addEventListener('change',()=>{
+  pkgFiles=Array.from(pkgInput.files).slice(0,50);renderThumbs(pkgThumbs,pkgFiles);
+  pkgZone.classList.toggle('loaded',pkgFiles.length>0);
+  let b=pkgZone.querySelector('.dz-count');if(!b){b=document.createElement('div');b.className='dz-count';pkgZone.appendChild(b);}b.textContent=pkgFiles.length;checkReady();
+});
+bgInput.addEventListener('change',()=>{bgFile=bgInput.files[0]||null;bgThumbs.innerHTML='';if(bgFile){renderThumbs(bgThumbs,[bgFile]);bgZone.classList.add('loaded');}checkReady();});
+
+function toB64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(file);});}
+
+// Build a real <a download> tag using a blob URL — works when hosted, falls back gracefully in sandbox
+function triggerDownload(b64, mime, filename){
+  try{
+    const bytes=atob(b64);
+    const arr=new Uint8Array(bytes.length);
+    for(let i=0;i<bytes.length;i++)arr[i]=bytes.charCodeAt(i);
+    const blob=new Blob([arr],{type:mime});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=filename;a.style.display='none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},3000);
+  }catch(e){console.warn('Download error:',e);}
+}
+
+// Returns a persistent blob URL for the <a href> approach (works when hosted)
+function makeBlobUrl(b64,mime){
+  const bytes=atob(b64);const arr=new Uint8Array(bytes.length);
+  for(let i=0;i<bytes.length;i++)arr[i]=bytes.charCodeAt(i);
+  return URL.createObjectURL(new Blob([arr],{type:mime}));
+}
+
+async function gemini(pkgFile,prompt,key,model){
+  const pb=await toB64(pkgFile);const pm=pkgFile.type||'image/jpeg';
+  const resp=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:pm,data:pb}},{inline_data:{mime_type:bgMime,data:bgB64}}]}],generationConfig:{responseModalities:['IMAGE','TEXT']}})
+  });
+  const d=await resp.json();
+  if(!resp.ok)throw new Error(d.error?.message||'API error '+resp.status);
+  const parts=d.candidates?.[0]?.content?.parts||[];
+  for(const p of parts)if(p.inline_data?.mime_type?.startsWith('image/'))return{b64:p.inline_data.data,mime:p.inline_data.mime_type};
+  const tp=parts.find(p=>p.text);
+  throw new Error(tp?'No image: '+tp.text.slice(0,100):'No image returned. Try switching models.');
+}
+
+function makeCard(file){
+  const card=document.createElement('div');card.className='res-card';
+  const ri=document.createElement('div');ri.className='ri';ri.innerHTML='<span class="q-lbl">Queued</span>';
+  const foot=document.createElement('div');foot.className='res-foot';
+  const nm=document.createElement('span');nm.className='res-nm';nm.textContent=file.name.replace(/\.[^.]+$/,'');
+  // Use <a> tag instead of <button> for download — native behaviour, works when hosted
+  const a=document.createElement('a');a.className='dl-btn disabled';a.textContent='↓ Download';a.setAttribute('aria-label','Download');
+  foot.appendChild(nm);foot.appendChild(a);card.appendChild(ri);card.appendChild(foot);
+  return{card,ri,a,file};
+}
+
+runBtn.addEventListener('click',async()=>{
+  const key=apiKeyEl.value.trim();if(!key)return;
+  const model=modelSel.value;
+  runBtn.disabled=true;dlAllBtn.style.display='none';store=[];
+  emptyBox.style.display='none';resultsGrid.innerHTML='';resultsHead.style.display='flex';
+  bgB64=await toB64(bgFile);bgMime=bgFile.type||'image/jpeg';
+  const prompt=promptEl.value.trim();const conc=parseInt(concSlider.value);
+  const total=pkgFiles.length;let done=0;
+  progPanel.style.display='block';progFill.style.width='0%';
+  progCount.textContent=`0 / ${total}`;progLabel.textContent='Processing…';progSub.textContent='';progPct.textContent='0%';
+
+  const cards=pkgFiles.map(f=>{const c=makeCard(f);resultsGrid.appendChild(c.card);return c;});
+
+  async function processCard(c){
+    c.ri.innerHTML='<div class="spin"></div>';
+    try{
+      const res=await gemini(c.file,prompt,key,model);
+      const outName=c.file.name.replace(/\.[^.]+$/,'')+`_packstudio.png`;
+      const blobUrl=makeBlobUrl(res.b64,res.mime);
+      // Preview
+      c.ri.innerHTML='';
+      const img=document.createElement('img');img.src=blobUrl;img.alt=c.file.name;c.ri.appendChild(img);
+      // Download link — href + download attribute = native browser download when hosted
+      c.a.href=blobUrl;
+      c.a.download=outName;
+      c.a.classList.remove('disabled');
+      // Also try programmatic click as a bonus attempt
+      c.a.addEventListener('click',(e)=>{
+        // If the native anchor doesn't work (sandboxed), try blob programmatic
+        if(!c.a.href)return;
+        triggerDownload(res.b64,res.mime,outName);
+      });
+      store.push({b64:res.b64,mime:res.mime,name:outName});
+    }catch(err){
+      c.ri.innerHTML='<i class="ti ti-alert-circle err-ic"></i>';
+      let en=c.card.querySelector('.err-note');
+      if(!en){en=document.createElement('div');en.className='err-note';c.card.insertBefore(en,c.card.querySelector('.res-foot'));}
+      en.textContent=err.message;
+    }
+    done++;const pct=Math.round(done/total*100);
+    progFill.style.width=pct+'%';progCount.textContent=`${done} / ${total}`;progPct.textContent=pct+'%';
+    progSub.textContent=done<total?`${total-done} remaining`:'All done ✓';
+    if(done===total){progLabel.textContent='Complete';if(store.length>1)dlAllBtn.style.display='flex';}
+  }
+
+  const queue=[...cards];
+  async function worker(){while(queue.length>0)await processCard(queue.shift());}
+  await Promise.all(Array.from({length:Math.min(conc,total)},()=>worker()));
+  runBtn.disabled=false;checkReady();
+});
+
+dlAllBtn.addEventListener('click',()=>{
+  store.forEach((r,i)=>setTimeout(()=>triggerDownload(r.b64,r.mime,r.name),i*500));
+});
+</script>
